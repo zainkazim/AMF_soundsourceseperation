@@ -1,29 +1,16 @@
-# Project Title: Adaptive Matched Filter Implementation for Sound Source Seperation 
+# Adaptive matched filter for sound source separation: early exploration
 
-## Description
-This project focuses on the enhancement of the **FastMNMF** algorithm. The goal is to develop an adaptive filter to enhance audio processing capabilities.
+This repository is the starting point of a media project at TU Ilmenau (2024) on sound source separation. The project planned to build an adaptive matched filter on top of FastMNMF (fast multichannel non-negative matrix factorization).
 
-## Files Overview
-- **adaptive_filter.py**: This is the main script that implements the FastMNMF algorithm.
-- **resources.txt**: This file contains links to essential concepts and resources related to the project.
-- **roadmap.txt**: This file outlines the project roadmap, detailing the sequence of tasks to be completed.
+## What is here
+- `adaptive_filter.py`: loads a recording, converts it to mono, computes its short-time Fourier transform (512-sample frames, half overlap) and plots the spectrogram in dB. It also defines the parameters planned for FastMNMF (2 components, 500 iterations, convergence threshold 1e-5). The separation itself is not implemented here.
+- `07002136.wav`, `NHU05085149.wav`: the two test recordings.
+- `roadmap.odt`: the planned steps of the project.
+- `LinksHelp.odt`: background reading and links.
 
-### Audio Files
-Two `.wav` files have been included in the repository. Project members can define their paths to these files to run the script successfully.
-
-## How to Run the Script
-1. Clone the repository to your local machine.
-2. Ensure the two `.wav` files are correctly referenced in your script.
-3. Run the **adaptive_filter.py** script to start processing.
-
-## Project Goals
-The roadmap outlines the step-by-step process for implementing the adaptive matched filter. It serves as a guide for project members to follow and track their progress.
-
-## Contribution
-Feel free to contribute by adding more resources, suggesting improvements, or enhancing the implementation.
-
-## License
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Acknowledgments
-Thank you to all contributors and resources that made this project possible!
+## Running it
+Change `audio_path` in `adaptive_filter.py` to one of the WAV files, then:
+```
+pip install numpy scipy matplotlib soundfile
+python adaptive_filter.py
+```
